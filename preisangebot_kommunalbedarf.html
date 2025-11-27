@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preisangebot - Conversion-Optimierung kommunalbedarf.at</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #0066cc;
+        }
+        
+        .header h1 {
+            color: #0066cc;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .intro {
+            background: #f8f9fa;
+            padding: 25px;
+            border-left: 4px solid #0066cc;
+            margin-bottom: 40px;
+        }
+        
+        .phase {
+            margin-bottom: 50px;
+        }
+        
+        .phase-header {
+            background: linear-gradient(135deg, #0066cc 0%, #004c99 100%);
+            color: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+        
+        .phase-header h2 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        
+        .phase-header .subtitle {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .service-grid {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .service-card {
+            border: 2px solid #e0e0e0;
+            padding: 25px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .service-card:hover {
+            border-color: #0066cc;
+            box-shadow: 0 5px 15px rgba(0,102,204,0.1);
+        }
+        
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .service-title {
+            flex: 1;
+        }
+        
+        .service-title h3 {
+            color: #0066cc;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+        
+        .service-title .impact {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e8f4f8;
+            color: #0066cc;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .service-price {
+            text-align: right;
+            min-width: 150px;
+        }
+        
+        .price-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .price {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .service-description {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .service-includes {
+            margin-top: 15px;
+        }
+        
+        .service-includes h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+        
+        .service-includes ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .service-includes li {
+            padding: 5px 0 5px 25px;
+            position: relative;
+            color: #555;
+        }
+        
+        .service-includes li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .package-section {
+            margin: 60px 0;
+        }
+        
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .package-card {
+            border: 3px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 30px;
+            background: white;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,102,204,0.15);
+            border-color: #0066cc;
+        }
+        
+        .package-card.featured {
+            border-color: #0066cc;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: #ff6b35;
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .package-card h3 {
+            color: #0066cc;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+        
+        .package-price {
+            margin: 20px 0;
+        }
+        
+        .package-price .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.1em;
+        }
+        
+        .package-price .current-price {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #0066cc;
+            display: block;
+        }
+        
+        .package-price .savings {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 5px;
+        }
+        
+        .package-features {
+            margin: 25px 0;
+        }
+        
+        .package-features ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .package-features li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .package-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .social-media-section {
+            margin: 60px 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+        }
+        
+        .social-media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .social-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .social-card h4 {
+            color: #0066cc;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+        }
+        
+        .social-price-container {
+            margin: 20px 0;
+        }
+        
+        .social-price {
+            font-size: 2em;
+            font-weight: bold;
+            color: #0066cc;
+            margin: 10px 0;
+        }
+        
+        .social-price small {
+            font-size: 0.5em;
+            color: #666;
+            display: block;
+        }
+        
+        .social-features {
+            text-align: left;
+            margin-top: 20px;
+        }
+        
+        .social-features ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .social-features li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+        }
+        
+        .social-features li:before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #0066cc;
+        }
+        
+        .note {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .note h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .total-section {
+            margin-top: 60px;
+            padding: 40px;
+            background: linear-gradient(135deg, #0066cc 0%, #004c99 100%);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .total-section h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .contact-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .contact-section h3 {
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .service-card, .package-card {
+                break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .service-header {
+                flex-direction: column;
+            }
+            
+            .service-price {
+                text-align: left;
+                margin-top: 15px;
+            }
+            
+            .package-grid, .social-media-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Preisangebot Conversion-Optimierung</h1>
+            <p>kommunalbedarf.at – Professionelle B2B-Optimierung für kommunale Beschaffung</p>
+        </div>
+
+        <div class="intro">
+            <h3 style="margin-bottom: 15px; color: #0066cc;">Ziel: Steigerung der Conversion-Rate von 2,1% auf 4-5%</h3>
+            <p>Durch gezielte Optimierungen in drei Phasen transformieren wir kommunalbedarf.at zur führenden Beschaffungsplattform für österreichische Gemeinden. Alle Preise verstehen sich als Netto-Preise zzgl. gesetzl. USt.</p>
+        </div>
+
+        <!-- Phase 1: Quick Wins -->
+        <div class="phase">
+            <div class="phase-header">
+                <h2>Phase 1: Quick Wins (1-4 Wochen)</h2>
+                <div class="subtitle">Sofortige Umsetzung für schnelle Conversion-Steigerung</div>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Telefonummer prominent im Header</h3>
+                            <span class="impact">Impact: Mittel</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 890,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Integration einer prominent platzierten Kontaktnummer im Header-Bereich mit Click-to-Call-Funktionalität für mobile Nutzer.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Design-Integration im Header</li>
+                            <li>Mobile Click-to-Call-Funktion</li>
+                            <li>A/B-Testing verschiedener Positionen</li>
+                            <li>Tracking-Setup für Anruf-Conversions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Gemeindebund-Badge prominent</h3>
+                            <span class="impact">Impact: Hoch</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 1.290,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Vertrauensaufbau durch prominente Platzierung der Partnerschaft mit dem Österreichischen Gemeindebund und KOMMUNALBESCHAFFUNG.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Design Trust-Badge-Konzept</li>
+                            <li>Integration Header & Footer</li>
+                            <li>Animation bei Scroll (subtil)</li>
+                            <li>Mobile-Optimierung</li>
+                            <li>Conversion-Tracking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Request-for-Quote-Button</h3>
+                            <span class="impact">Impact: Hoch</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 2.490,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Implementierung eines optimierten Anfrageformulars, da 80%+ der kommunalen Einkäufer Angebotsanfragen gegenüber Direktkäufen bevorzugen.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Formular-Design & UX-Konzept</li>
+                            <li>Integration auf Produktseiten</li>
+                            <li>Automatische Angebots-PDF-Generierung</li>
+                            <li>E-Mail-Automatisierung</li>
+                            <li>Backend-Verwaltung für Anfragen</li>
+                            <li>Multi-Step-Formular für bessere UX</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Referenzzähler hinzufügen</h3>
+                            <span class="impact">Impact: Mittel</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 1.490,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Social Proof durch animierten Counter: "Bereits 1.200+ österreichische Gemeinden vertrauen uns"
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Design & Animation des Counters</li>
+                            <li>Integration auf Homepage</li>
+                            <li>Dynamische Datenanbindung</li>
+                            <li>Mobile-Optimierung</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Mobile Click-to-Call</h3>
+                            <span class="impact">Impact: Mittel</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 790,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Optimierung für mobile Nutzer mit direkter Anruffunktion und verbesserter User Experience.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Click-to-Call Button (sticky)</li>
+                            <li>Integration Telefonnummer</li>
+                            <li>Anruf-Tracking Setup</li>
+                            <li>Testing iOS & Android</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note">
+                <h4>Phase 1 Gesamt-Investition:</h4>
+                <p><strong>€ 6.950,- netto</strong> für alle Quick Wins | Bei Buchung als Paket: <strong style="color: #28a745;">€ 5.990,- netto (Ersparnis: € 960,-)</strong></p>
+            </div>
+        </div>
+
+        <!-- Phase 2: Taktische Optimierungen -->
+        <div class="phase">
+            <div class="phase-header">
+                <h2>Phase 2: Taktische Optimierungen (Monat 1-3)</h2>
+                <div class="subtitle">Fundierte UX-Verbesserungen und Content-Optimierung</div>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Performance-Optimierung</h3>
+                            <span class="impact">Impact: Sehr hoch</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 3.990,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Reduzierung der Ladezeiten um 50%+ durch technische Optimierung, Caching und CDN-Integration. Jede Sekunde Ladezeit kostet 7% Conversion.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Performance-Audit & Analyse</li>
+                            <li>Bildoptimierung (WebP, Lazy Loading)</li>
+                            <li>Code-Minifizierung & Komprimierung</li>
+                            <li>Browser-Caching-Optimierung</li>
+                            <li>CDN-Integration</li>
+                            <li>Core Web Vitals Optimierung</li>
+                            <li>Mobile Performance-Boost</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Google Merchant Center</h3>
+                            <span class="impact">Impact: Hoch</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 2.890,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Integration des Produktkatalogs in Google Merchant Center für bessere Sichtbarkeit und zusätzlichen Traffic-Kanal.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Merchant Center Setup & Verifizierung</li>
+                            <li>Produktfeed-Erstellung (100.000+ Artikel)</li>
+                            <li>Automatische Feed-Aktualisierung</li>
+                            <li>Fehlerbereinigung & Optimierung</li>
+                            <li>Google Shopping Integration</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Live-Chat Implementierung</h3>
+                            <span class="impact">Impact: Mittel</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 1.890,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Integration eines Live-Chat-Systems für direkte Kundenbetreuung während der Kaufentscheidung. Erhöht Conversion um 15-30%.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Chat-Tool Auswahl & Integration</li>
+                            <li>Design-Anpassung an Corporate Identity</li>
+                            <li>Automatische Begrüßungen</li>
+                            <li>Offline-Formulär</li>
+                            <li>Mobile-Optimierung</li>
+                            <li>Mitarbeiter-Schulung (2h)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Checkout-Optimierung</h3>
+                            <span class="impact">Impact: Hoch</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 4.490,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Vollständige Überarbeitung des Checkout-Prozesses mit Fokus auf Vereinfachung und Abbau von Kaufhindernissen.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>UX-Audit des aktuellen Checkouts</li>
+                            <li>Reduzierung auf essenzielle Schritte</li>
+                            <li>Gast-Checkout-Option</li>
+                            <li>Fortschrittsanzeige</li>
+                            <li>Vertrauenselemente Integration</li>
+                            <li>Formular-Validierung Echtzeit</li>
+                            <li>Mobile-First Optimierung</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>FAQ-Sektion</h3>
+                            <span class="impact">Impact: Mittel</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 1.690,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Entwicklung einer umfassenden FAQ-Sektion mit Schema-Markup für bessere SEO-Performance und Reduktion von Support-Anfragen.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Analyse häufiger Kundenanfragen</li>
+                            <li>Content-Erstellung (20+ FAQs)</li>
+                            <li>Schema.org Markup Integration</li>
+                            <li>Kategorisierung & Suchfunktion</li>
+                            <li>Responsive Design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note">
+                <h4>Phase 2 Gesamt-Investition:</h4>
+                <p><strong>€ 14.950,- netto</strong> für alle taktischen Optimierungen | Bei Buchung als Paket: <strong style="color: #28a745;">€ 12.990,- netto (Ersparnis: € 1.960,-)</strong></p>
+            </div>
+        </div>
+
+        <!-- Phase 3: Strategischer Ausbau -->
+        <div class="phase">
+            <div class="phase-header">
+                <h2>Phase 3: Strategischer Ausbau (Monat 3-12)</h2>
+                <div class="subtitle">Langfristige Positionierung als führende Beschaffungsplattform</div>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Content-Hub "Gemeinde-Wissen"</h3>
+                            <span class="impact">Impact: Hoch</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 5.990,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Aufbau eines Content-Hubs mit wertvollen Informationen für kommunale Beschaffung, Vergaberecht und Best Practices.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Content-Strategie-Entwicklung</li>
+                            <li>Hub-Design & Entwicklung</li>
+                            <li>12 Fachartikel (SEO-optimiert)</li>
+                            <li>Download-Vorlagen (Checklisten)</li>
+                            <li>Bildmaterial & Grafiken</li>
+                            <li>Integriertes Lead-Magnet-System</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Video-Content für Produktseiten</h3>
+                            <span class="impact">Impact: Mittel</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Monatlich</div>
+                            <div class="price">€ 2.490,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Produktion von Produktvideos für Top-Seller zur Steigerung der Conversion. Video erhöht Conversion um durchschnittlich 80%.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang pro Monat:</h4>
+                        <ul>
+                            <li>4 Produktvideos (je 30-60 Sek.)</li>
+                            <li>Professionelle Videoproduktion</li>
+                            <li>Schnitt & Nachbearbeitung</li>
+                            <li>Integration auf Produktseiten</li>
+                            <li>YouTube-Upload & Optimierung</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>ERP-Integration (Punch-Out)</h3>
+                            <span class="impact">Impact: Mittel</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 8.900,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Implementierung einer Punch-Out-Schnittstelle für nahtlose Integration in kommunale Beschaffungssysteme (Direktvergabe unter 143.000€).
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Analyse Anforderungen & Systeme</li>
+                            <li>API-Entwicklung</li>
+                            <li>OCI/Punch-Out Implementation</li>
+                            <li>Testing mit Pilotkunden</li>
+                            <li>Dokumentation & Support</li>
+                            <li>Integration in 3 Standard-ERP-Systeme</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>E-Mobility Kategorie-Ausbau</h3>
+                            <span class="impact">Impact: Mittel</span>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 4.490,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Strategischer Ausbau der E-Mobility-Kategorie mit Ladestationen, E-Bikes und kommunaler Infrastruktur – wachsender Markt.
+                    </div>
+                    <div class="service-includes">
+                        <h4>Leistungsumfang:</h4>
+                        <ul>
+                            <li>Kategorie-Konzeption & Design</li>
+                            <li>Produkt-Sourcing & Integration</li>
+                            <li>SEO-optimierte Kategorietexte</li>
+                            <li>Beratungs-Landingpage</li>
+                            <li>Förderungen-Übersicht</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note">
+                <h4>Phase 3 Gesamt-Investition:</h4>
+                <p><strong>€ 21.870,- netto</strong> (exkl. Video-Content) | Bei Buchung als Paket: <strong style="color: #28a745;">€ 18.990,- netto (Ersparnis: € 2.880,-)</strong></p>
+            </div>
+        </div>
+
+        <!-- Pakete -->
+        <div class="package-section">
+            <div class="phase-header">
+                <h2>Kombi-Pakete mit Preisvorteil</h2>
+                <div class="subtitle">Sparen Sie bis zu 25% bei Buchung mehrerer Phasen</div>
+            </div>
+
+            <div class="package-grid">
+                <div class="package-card">
+                    <h3>🚀 Starter-Paket</h3>
+                    <p style="color: #666; margin: 10px 0;">Phase 1: Quick Wins</p>
+                    <div class="package-price">
+                        <span class="old-price">€ 6.950,-</span>
+                        <span class="current-price">€ 5.990,-</span>
+                        <div class="savings">Sie sparen: € 960,-</div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li>Alle 5 Quick-Win-Maßnahmen</li>
+                            <li>Umsetzung in 1-4 Wochen</li>
+                            <li>Sofortige Conversion-Steigerung</li>
+                            <li>Performance-Tracking Setup</li>
+                            <li>2 Wochen Support inklusive</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="package-card featured">
+                    <div class="package-badge">EMPFOHLEN</div>
+                    <h3>⭐ Performance-Paket</h3>
+                    <p style="color: #666; margin: 10px 0;">Phase 1 + Phase 2</p>
+                    <div class="package-price">
+                        <span class="old-price">€ 21.900,-</span>
+                        <span class="current-price">€ 17.900,-</span>
+                        <div class="savings">Sie sparen: € 4.000,- (18%)</div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li>Alle Quick Wins (Phase 1)</li>
+                            <li>Alle taktischen Optimierungen (Phase 2)</li>
+                            <li>Umsetzung in 3 Monaten</li>
+                            <li>Wöchentliche Status-Updates</li>
+                            <li>3 Monate Support inklusive</li>
+                            <li>Monatliche Performance-Reports</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-badge">BEST VALUE</div>
+                    <h3>🏆 Premium-Paket</h3>
+                    <p style="color: #666; margin: 10px 0;">Phase 1 + 2 + 3 Komplett</p>
+                    <div class="package-price">
+                        <span class="old-price">€ 43.770,-</span>
+                        <span class="current-price">€ 34.900,-</span>
+                        <div class="savings">Sie sparen: € 8.870,- (20%)</div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li>Alle Optimierungsphasen</li>
+                            <li>Strategischer Ausbau (Phase 3)</li>
+                            <li>Umsetzung über 12 Monate</li>
+                            <li>Dedizierter Projektmanager</li>
+                            <li>12 Monate Premium-Support</li>
+                            <li>Quartalsweise Strategy-Calls</li>
+                            <li>Priority-Entwicklung</li>
+                            <li>Kostenlose Minor-Adjustments</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Media Management -->
+        <div class="social-media-section">
+            <h2 style="text-align: center; color: #0066cc; margin-bottom: 15px; font-size: 2em;">Social Media Management</h2>
+            <p style="text-align: center; color: #666; max-width: 800px; margin: 0 auto 30px;">Erhöhen Sie die Markenbekanntheit von kommunalbedarf.at durch professionelles Social Media Management. Regelmäßiger Content baut Vertrauen auf und steigert die Reichweite bei kommunalen Entscheidern.</p>
+
+            <div class="social-media-grid">
+                <div class="social-card">
+                    <h4>📱 Basis-Paket</h4>
+                    <p style="color: #666; margin-bottom: 15px;">Einstieg in Social Media</p>
+                    <div class="social-price-container">
+                        <div class="social-price">
+                            € 890,-
+                            <small>pro Monat</small>
+                        </div>
+                    </div>
+                    <div class="social-features">
+                        <ul>
+                            <li>8 Posts pro Monat (2/Woche)</li>
+                            <li>2 Plattformen (LinkedIn + Facebook)</li>
+                            <li>Content-Erstellung & Design</li>
+                            <li>Basis-Community-Management</li>
+                            <li>Monatliches Reporting</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #f0f0f0;">
+                        <p style="font-weight: bold; color: #0066cc;">6 Monate: € 4.900,- (€ 816,-/Monat)</p>
+                        <p style="font-weight: bold; color: #28a745;">12 Monate: € 9.200,- (€ 766,-/Monat)</p>
+                        <p style="font-size: 0.9em; color: #666;">Ersparnis 12 Monate: € 1.480,-</p>
+                    </div>
+                </div>
+
+                <div class="social-card" style="border: 3px solid #0066cc;">
+                    <div style="background: #0066cc; color: white; margin: -30px -30px 20px -30px; padding: 10px; text-align: center; font-weight: bold;">
+                        EMPFOHLEN
+                    </div>
+                    <h4>🚀 Professional-Paket</h4>
+                    <p style="color: #666; margin-bottom: 15px;">Optimale Präsenz</p>
+                    <div class="social-price-container">
+                        <div class="social-price">
+                            € 1.590,-
+                            <small>pro Monat</small>
+                        </div>
+                    </div>
+                    <div class="social-features">
+                        <ul>
+                            <li>16 Posts pro Monat (4/Woche)</li>
+                            <li>3 Plattformen (LinkedIn, Facebook, Instagram)</li>
+                            <li>Premium Content-Erstellung</li>
+                            <li>Community-Management</li>
+                            <li>2 Reels/Stories pro Monat</li>
+                            <li>Hashtag-Recherche & -Strategie</li>
+                            <li>Wöchentliches Monitoring</li>
+                            <li>Monatlicher Performance-Report</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #f0f0f0;">
+                        <p style="font-weight: bold; color: #0066cc;">6 Monate: € 8.700,- (€ 1.450,-/Monat)</p>
+                        <p style="font-weight: bold; color: #28a745;">12 Monate: € 16.200,- (€ 1.350,-/Monat)</p>
+                        <p style="font-size: 0.9em; color: #666;">Ersparnis 12 Monate: € 2.880,-</p>
+                    </div>
+                </div>
+
+                <div class="social-card">
+                    <h4>💎 Premium-Paket</h4>
+                    <p style="color: #666; margin-bottom: 15px;">Maximale Reichweite</p>
+                    <div class="social-price-container">
+                        <div class="social-price">
+                            € 2.490,-
+                            <small>pro Monat</small>
+                        </div>
+                    </div>
+                    <div class="social-features">
+                        <ul>
+                            <li>24 Posts pro Monat (6/Woche)</li>
+                            <li>4 Plattformen (+ YouTube)</li>
+                            <li>Premium Content + Videoproduktion</li>
+                            <li>Aktives Community-Management</li>
+                            <li>4 Reels/Stories pro Monat</li>
+                            <li>1 YouTube-Video pro Monat</li>
+                            <li>Influencer-Kooperationen</li>
+                            <li>Kampagnen-Management</li>
+                            <li>A/B-Testing</li>
+                            <li>Wöchentlicher Report</li>
+                            <li>Quartalsweise Strategie-Meetings</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #f0f0f0;">
+                        <p style="font-weight: bold; color: #0066cc;">6 Monate: € 13.900,- (€ 2.316,-/Monat)</p>
+                        <p style="font-weight: bold; color: #28a745;">12 Monate: € 25.900,- (€ 2.158,-/Monat)</p>
+                        <p style="font-size: 0.9em; color: #666;">Ersparnis 12 Monate: € 3.980,-</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note" style="margin-top: 30px;">
+                <h4>💡 Social Media Management - Details:</h4>
+                <ul style="margin-top: 10px; line-height: 1.8;">
+                    <li>✓ Alle Preise verstehen sich als monatliche Pauschale</li>
+                    <li>✓ Content-Planung mit redaktionellem Kalender</li>
+                    <li>✓ Professionelle Grafiken & Bildbearbeitung inklusive</li>
+                    <li>✓ Regelmäßige Strategie-Optimierung basierend auf Analytics</li>
+                    <li>✓ Kommunale Zielgruppen-Fokussierung</li>
+                    <li>✓ Vertragslaufzeit: 6 oder 12 Monate (mit Preisvorteil)</li>
+                    <li>✓ Kündigung: 2 Monate zum Vertragsende</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Kombi-Angebot -->
+        <div class="total-section">
+            <h3>🎯 Komplett-Lösung: Conversion + Social Media</h3>
+            <div style="margin: 30px 0; font-size: 1.1em;">
+                <p style="margin-bottom: 15px;">Maximaler Erfolg durch Kombination von Conversion-Optimierung und Markenaufbau</p>
+            </div>
+            
+            <div style="background: white; color: #333; padding: 30px; border-radius: 8px; margin: 20px 0;">
+                <h4 style="color: #0066cc; margin-bottom: 20px; font-size: 1.5em;">Empfohlenes Komplett-Paket:</h4>
+                <div style="text-align: left; max-width: 600px; margin: 0 auto;">
+                    <p style="margin: 10px 0; font-size: 1.1em;">✓ Performance-Paket (Phase 1 + 2): <strong>€ 17.900,-</strong></p>
+                    <p style="margin: 10px 0; font-size: 1.1em;">✓ Social Media Professional 12 Monate: <strong>€ 16.200,-</strong></p>
+                    <hr style="margin: 20px 0; border-color: #ddd;">
+                    <p style="margin: 10px 0; font-size: 1.3em; font-weight: bold; color: #0066cc;">
+                        Gesamt-Investition: <span style="text-decoration: line-through; color: #999;">€ 34.100,-</span>
+                    </p>
+                    <p style="margin: 10px 0; font-size: 1.8em; font-weight: bold; color: #28a745;">
+                        Bundle-Preis: € 31.900,- netto
+                    </p>
+                    <p style="margin: 20px 0; color: #666;">Ihre Ersparnis: € 2.200,- (zusätzlich 6,5% Rabatt)</p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 1em; opacity: 0.9;">
+                Diese Kombination bietet das beste Preis-Leistungs-Verhältnis für nachhaltiges Wachstum
+            </p>
+        </div>
+
+        <!-- Zusatzleistungen -->
+        <div class="phase">
+            <div class="phase-header">
+                <h2>Optional buchbare Zusatzleistungen</h2>
+                <div class="subtitle">Erweitern Sie Ihr Paket nach Bedarf</div>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Conversion-Rate-Optimierung (CRO) Audit</h3>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 2.900,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Umfassende Analyse aller Conversion-Hindernisse mit konkreten Handlungsempfehlungen und Priorisierung.
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>A/B-Testing Kampagne</h3>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Pro Test</div>
+                            <div class="price">€ 890,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Professionelles A/B-Testing mit statistisch signifikanten Ergebnissen für kontinuierliche Optimierung.
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>SEO-Optimierung für 50 Top-Produkte</h3>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 3.490,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        Optimierung von Produkttiteln, Beschreibungen, Meta-Tags und Strukturierte Daten für bessere Rankings.
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-title">
+                            <h3>Newsletter-Marketing Setup</h3>
+                        </div>
+                        <div class="service-price">
+                            <div class="price-label">Einmalig</div>
+                            <div class="price">€ 1.990,-</div>
+                        </div>
+                    </div>
+                    <div class="service-description">
+                        E-Mail-Marketing-Automation mit Willkommens-Serie, Warenkorb-Abbrecher-Mails und Newsletter-Templates.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kontakt -->
+        <div class="contact-section">
+            <h3>Bereit für mehr Conversions?</h3>
+            <p style="max-width: 600px; margin: 15px auto; color: #666;">
+                Lassen Sie uns gemeinsam kommunalbedarf.at zur führenden Beschaffungsplattform entwickeln. 
+                Kontaktieren Sie uns für ein unverbindliches Beratungsgespräch.
+            </p>
+            <div style="margin-top: 25px; font-size: 1.1em;">
+                <p style="margin: 10px 0;"><strong>Maba Digital</strong></p>
+                <p style="margin: 5px 0;">📧 E-Mail: info@mabadigital.agency</p>
+                <p style="margin: 5px 0;">📱 Telefon: +43 676 5519 986</p>
+                <p style="margin: 5px 0;">🌐 Web: www.mabadigital.agency</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px; padding: 20px; background: #f8f9fa; border-radius: 5px; font-size: 0.9em; color: #666; text-align: center;">
+            <p><strong>Hinweise:</strong></p>
+            <p style="margin-top: 10px;">Alle Preise verstehen sich als Netto-Preise zzgl. der gesetzlichen Mehrwertsteuer (20% in Österreich).</p>
+            <p>Angebot gültig für 30 Tage. Individuelle Anpassungen auf Anfrage möglich.</p>
+            <p>Zahlungsbedingungen: 30% Anzahlung, 40% nach Projektmitte, 30% nach Abnahme.</p>
+        </div>
+    </div>
+</body>
+</html>
